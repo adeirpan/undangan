@@ -108,19 +108,20 @@ export const theme = (() => {
         themes = storage('theme');
         metaTheme = document.querySelector('meta[name="theme-color"]');
 
-        if (!themes.has('active')) {
-            window.matchMedia('(prefers-color-scheme: dark)').matches ? setDark() : setLight();
-        }
+        const defaultTheme = document.documentElement.getAttribute('data-bs-theme');
+        isAuto = defaultTheme === 'auto';
 
-        switch (document.documentElement.getAttribute('data-bs-theme')) {
-            case 'dark':
-                setDark();
-                break;
-            case 'light':
-                setLight();
-                break;
-            default:
-                isAuto = true;
+        if (!themes.has('active')) {
+            switch (defaultTheme) {
+                case 'dark':
+                    setDark();
+                    break;
+                case 'light':
+                    setLight();
+                    break;
+                default:
+                    window.matchMedia('(prefers-color-scheme: dark)').matches ? setDark() : setLight();
+            }
         }
 
         if (isDarkMode()) {
